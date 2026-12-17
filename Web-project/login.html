@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4e2a04">
+  <title>Masuk | Ambalan TU &amp; CND</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+  <style>
+    body.login-page { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: #fdf8f2; }
+    .login-card { width: min(100%, 440px); padding: 34px; border: 1px solid #eadfd4; border-radius: 22px; background: #fff; box-shadow: 0 18px 50px rgba(78,42,4,.12); text-align: center; }
+    .login-logo { display: block; width: 76px; height: 76px; margin: 0 auto 20px; border-radius: 22px; object-fit: cover; }
+    .login-card h1 { margin: 0; color: #4e2a04; font-size: 1.55rem; }
+    .login-copy { margin: 9px 0 24px; color: #6c584c; font-size: .9rem; line-height: 1.6; }
+    .google-login { display: flex; width: 100%; min-height: 50px; align-items: center; justify-content: center; gap: 11px; border: 1px solid #ded8d1; border-radius: 12px; background: #fff; color: #30261d; font: 600 .95rem 'Poppins',sans-serif; cursor: pointer; transition: background .18s, transform .18s; }
+    .google-login:hover { background: #faf7f3; transform: translateY(-1px); }
+    .google-login:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+    .google-mark { display: grid; width: 23px; height: 23px; place-items: center; border-radius: 50%; color: #4285f4; font: 800 1.2rem Arial,sans-serif; }
+    .login-status { min-height: 22px; margin: 14px 0 0; color: #80694e; font-size: .78rem; line-height: 1.5; }
+    .login-status.error { color: #a1442e; }
+    .login-back { display: inline-block; margin-top: 20px; color: #975107; font-size: .82rem; text-decoration: none; }
+    .login-back:hover { text-decoration: underline; }
+    .login-note { margin: 20px 0 0; color: #918476; font-size: .7rem; line-height: 1.5; }
+  </style>
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <img class="login-logo" src="assets/favicon.png" alt="Logo Ambalan Teuku Umar dan Cut Nyak Dhien">
+    <h1>Masuk ke Ambalan</h1>
+    <p class="login-copy">Gunakan akun Google untuk membuka profil anggota dan mengisi absensi.</p>
+    <button id="googleLoginButton" class="google-login" type="button">
+      <span class="google-mark" aria-hidden="true">G</span>
+      <span>Masuk dengan Google</span>
+    </button>
+    <p id="loginStatus" class="login-status" role="status" aria-live="polite"></p>
+    <a class="login-back" href="index.html">Kembali ke halaman utama</a>
+    <p class="login-note">Nama, email, dan foto profil Google akan digunakan untuk mengisi profil anggota secara otomatis.</p>
+  </main>
+  <script type="module" src="login.js"></script>
+</body>
+</html>

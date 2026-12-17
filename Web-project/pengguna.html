@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4e2a04">
+  <title>Data Pengguna | Pramuka SMKN 2 Cilaku</title>
+  <meta name="description" content="Direktori anggota Ambalan Teuku Umar dan Cut Nyak Dhien SMKN 2 Cilaku.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body.directory-page { min-height: 100vh; background: var(--krem-bg); color: var(--teks-gelap); }
+    .directory-main { width: min(100% - 32px, 1080px); margin: 32px auto 70px; }
+    .directory-heading { margin: 0 0 22px; }
+    .directory-eyebrow { color: var(--cokelat-aksen); font-size: .68rem; font-weight: 700; letter-spacing: .16em; }
+    .directory-heading h2 { margin: 5px 0 4px; color: var(--cokelat-tua); font-size: clamp(1.5rem, 3vw, 2rem); }
+    .directory-heading p,.directory-toolbar p { margin: 0; color: var(--teks-abu); font-size: .84rem; }
+    .directory-card { overflow: hidden; border: 1px solid var(--garis); border-radius: 18px; background: var(--putih); box-shadow: var(--shadow); }
+    .directory-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 20px; border-bottom: 1px solid var(--garis); }
+    .directory-toolbar h3 { margin: 0 0 4px; color: var(--cokelat-tua); font-size: 1rem; }
+    .directory-search { display: flex; width: min(100%, 340px); align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid var(--garis); border-radius: 10px; color: var(--cokelat-aksen); }
+    .directory-search input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--teks-gelap); font: 400 .82rem 'Poppins',sans-serif; }
+    .directory-status { margin: 0; padding: 12px 20px; color: var(--teks-abu); font-size: .78rem; }
+    .directory-table-wrap { overflow-x: auto; }
+    .directory-table { width: 100%; border-collapse: collapse; text-align: left; font-size: .82rem; }
+    .directory-table th { padding: 12px 18px; background: #faf5ef; color: var(--teks-abu); font-size: .68rem; letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; }
+    .directory-table td { padding: 14px 18px; border-top: 1px solid #f0e9e0; color: var(--teks-gelap); vertical-align: top; }
+    .directory-unset { color: #9a8c7d !important; font-style: italic; }
+    .directory-empty { margin: 0; padding: 26px; color: var(--teks-abu); font-size: .84rem; text-align: center; }
+    .directory-privacy { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 18px 0; color: var(--teks-abu); font-size: .74rem; }
+    .directory-privacy i { color: var(--cokelat-aksen); font-size: 1rem; }
+    @media (max-width: 640px) { .directory-main { width: min(100% - 24px, 1080px); margin-top: 22px; }.directory-toolbar { align-items: stretch; flex-direction: column; padding: 16px; }.directory-search { width: 100%; }.directory-table { min-width: 650px; }.directory-table td,.directory-table th { padding-right: 12px; padding-left: 12px; } }
+  </style></head>
+<body class="directory-page">
+  <header class="profile-topbar">
+    <div class="topbar-container">
+      <a href="index.html" class="back-btn" title="Kembali ke panel admin" aria-label="Kembali ke panel admin"><i class='bx bx-arrow-back'></i></a>
+      <h1>Data Pengguna</h1>
+    </div>
+  </header>
+
+  <main class="directory-main">
+    <section class="directory-heading">
+      <span class="directory-eyebrow">PENGELOLAAN ANGGOTA</span>
+      <h2>Daftar Pengguna</h2>
+      <p>Nama, email, ambalan, dan kelas/jurusan anggota yang terdaftar.</p>
+    </section>
+
+    <section class="directory-card" aria-labelledby="directoryTitle">
+      <div class="directory-toolbar">
+        <div><h3 id="directoryTitle">Anggota Ambalan</h3><p id="directoryCount">Memuat data…</p></div>
+        <label class="directory-search"><i class='bx bx-search'></i><input id="directorySearch" type="search" placeholder="Cari nama, email, atau kelas" aria-label="Cari pengguna"></label>
+      </div>
+      <p id="directoryStatus" class="directory-status" role="status" aria-live="polite">Memeriksa hak akses…</p>
+      <div class="directory-table-wrap">
+        <table class="directory-table">
+          <thead><tr><th>Nama</th><th>Email</th><th>Ambalan</th><th>Kelas / Jurusan</th></tr></thead>
+          <tbody id="directoryRows"></tbody>
+        </table>
+      </div>
+      <p id="directoryEmpty" class="directory-empty" hidden>Belum ada data anggota yang sesuai.</p>
+    </section>
+    <p class="directory-privacy"><i class='bx bx-lock-alt'></i> Halaman ini hanya dapat dibuka oleh akun admin.</p>
+  </main>
+
+  <script type="module">
+    import { adminEmails, firebaseConfigured } from "./firebase-config.js";
+    import { ensureUserProfile, observeAuth, watchUserDirectory } from "./firebase.js";
+
+    const status = document.getElementById("directoryStatus");
+    const rows = document.getElementById("directoryRows");
+    const empty = document.getElementById("directoryEmpty");
+    const count = document.getElementById("directoryCount");
+    const search = document.getElementById("directorySearch");
+    let users = [];
+
+    function isAdmin(user) {
+      return Array.isArray(adminEmails)
+        && adminEmails.some((email) => email.trim().toLowerCase() === (user.email || "").toLowerCase());
+    }
+
+    function renderUsers() {
+      const term = search.value.trim().toLowerCase();
+      const filtered = users.filter((user) =>
+        [user.fullName, user.email, user.ambalan, user.classMajor]
+          .some((value) => String(value || "").toLowerCase().includes(term))
+      );
+      rows.replaceChildren();
+      count.textContent = `${filtered.length} dari ${users.length} pengguna`;
+      empty.hidden = filtered.length > 0;
+
+      for (const user of filtered) {
+        const row = document.createElement("tr");
+        for (const value of [user.fullName, user.email, user.ambalan, user.classMajor]) {
+          const cell = document.createElement("td");
+          cell.textContent = value || "Belum diisi";
+          if (!value) cell.className = "directory-unset";
+          row.append(cell);
+        }
+        rows.append(row);
+      }
+    }
+
+    search.addEventListener("input", renderUsers);
+
+    if (!firebaseConfigured) {
+      status.textContent = "Firebase belum dikonfigurasi.";
+    } else {
+      observeAuth(async (user) => {
+        if (!user) {
+          window.location.replace(`login.html?next=${encodeURIComponent("pengguna.html")}`);
+          return;
+        }
+        if (!isAdmin(user)) {
+          status.textContent = "Akses ditolak. Halaman ini khusus akun admin.";
+          count.textContent = "";
+          return;
+        }
+
+        status.textContent = "Memuat direktori anggota…";
+        try { await ensureUserProfile(user); }
+        catch (error) { console.error("Gagal memperbarui data profil admin:", error); }
+        watchUserDirectory((items) => {
+          users = items;
+          status.textContent = "Direktori berhasil dimuat.";
+          renderUsers();
+        }, (error) => {
+          console.error("Gagal memuat direktori pengguna:", error);
+          status.textContent = "Gagal memuat. Periksa email admin pada Firestore Rules dan terbitkan aturannya.";
+          count.textContent = "";
+        });
+      });
+    }
+  </script>
+</body>
+</html>
+
+

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Anggota - AMBALAN TU CND SMKN 2 CILAKU</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <header class="profile-topbar">
+        <div class="topbar-container">
+            <a href="index.html" class="back-btn" title="Kembali">
+                <i class='bx bx-arrow-back'></i>
+            </a>
+            <h1>Info Pribadi</h1>
+        </div>
+    </header>
+
+    <main class="main-content profile-main">
+        <section class="profile-hero">
+            <div class="avatar-wrapper">
+                <img id="profileGooglePhoto" class="profile-google-photo" alt="Foto profil Google" hidden>
+                <div class="avatar-placeholder" id="profileAvatarIcon"><i class='bx bx-user'></i></div>
+            </div>
+            <input id="profilePhotoInput" class="profile-photo-input" type="file" accept="image/png,image/jpeg,image/webp" aria-label="Pilih foto profil">
+            <button id="profilePhotoButton" type="button" class="profile-photo-change"><i class='bx bx-camera'></i> Ganti foto</button>
+            <h2 class="profile-name" id="profileName">Memuat profil…</h2>
+            <p class="profile-subtitle" id="profileSubtitle">Profil Google anggota</p>
+            <p id="profileAuthStatus" class="profile-auth-status" role="status" aria-live="polite">Memeriksa akun…</p>
+            <button id="profileEditOpen" type="button" class="profile-edit-open"><i class='bx bx-edit-alt'></i> Edit profil</button>
+            <button id="profileSignOut" type="button" class="profile-signout">Keluar dari akun</button>
+        </section>
+
+        <section class="google-card">
+            <div class="card-header"><h3>Info dasar</h3><p>Data profil anggota Anda.</p></div>
+            <div class="info-row"><span class="row-label">Foto profil</span><span class="row-value" data-profile-field="photoStatus">Foto Google</span><i class='bx bx-camera row-icon'></i></div>
+            <div class="info-row"><span class="row-label">Nama lengkap</span><span class="row-value" data-profile-field="fullName">Memuat…</span></div>
+            <div class="info-row"><span class="row-label">Tanggal lahir</span><span class="row-value" data-profile-field="birthDate">Belum diatur</span></div>
+            <div class="info-row"><span class="row-label">Jenis kelamin</span><span class="row-value" data-profile-field="gender">Belum diatur</span></div>
+        </section>
+
+        <section class="google-card">
+            <div class="card-header"><h3>Info kepramukaan</h3><p>Data keanggotaan di Ambalan TU &amp; CND SMKN 2 Cilaku.</p></div>
+            <div class="info-row"><span class="row-label">Ambalan</span><span class="row-value" data-profile-field="ambalan">Teuku Umar / Cut Nyak Dhien</span></div>
+            <div class="info-row"><span class="row-label">Tingkatan SKU</span><span class="row-value" data-profile-field="sku">Belum diatur</span></div>
+            <div class="info-row"><span class="row-label">Kelas / Jurusan</span><span class="row-value" data-profile-field="classMajor">Belum diatur</span></div>
+        </section>
+
+        <section class="google-card">
+            <div class="card-header"><h3>Info kontak</h3><p>Informasi kontak pada profil Anda.</p></div>
+            <div class="info-row"><span class="row-label">Email Google</span><span class="row-value" data-profile-field="email">Memuat…</span></div>
+            <div class="info-row"><span class="row-label">No. Telepon / WA</span><span class="row-value" data-profile-field="phone">Belum diatur</span></div>
+            <div class="info-row"><span class="row-label">Alamat</span><span class="row-value" data-profile-field="address">Belum diatur</span></div>
+        </section>
+    </main>
+
+    <div id="profileEditModal" class="profile-edit-modal hidden" role="dialog" aria-modal="true" aria-labelledby="profileEditTitle">
+        <div class="profile-edit-dialog">
+            <div class="profile-edit-heading"><div><h2 id="profileEditTitle">Edit profil</h2><p>Ubah data lalu simpan perubahan.</p></div><button id="profileEditClose" type="button" class="profile-edit-close" aria-label="Tutup"><i class='bx bx-x'></i></button></div>
+            <form id="profileEditForm" class="profile-fields-grid">
+                <label class="profile-field"><span>Nama lengkap</span><input name="fullName" type="text" autocomplete="name" maxlength="100" required></label>
+                <label class="profile-field"><span>Tanggal lahir</span><input name="birthDate" type="date"></label>
+                <label class="profile-field"><span>Jenis kelamin</span><select name="gender"><option value="">Pilih jenis kelamin</option><option value="Laki-laki">Laki-laki</option><option value="Perempuan">Perempuan</option></select></label>
+                <label class="profile-field"><span>Email Google</span><input name="email" type="email" readonly aria-readonly="true"></label>
+                <label class="profile-field"><span>Ambalan</span><input name="ambalan" type="text" maxlength="100" placeholder="Teuku Umar / Cut Nyak Dhien"></label>
+                <label class="profile-field"><span>Tingkatan SKU</span><select name="sku"><option value="">Pilih tingkatan SKU</option><option value="Bantara">Bantara</option><option value="Laksana">Laksana</option></select></label>
+                <label class="profile-field"><span>Kelas / Jurusan</span><input name="classMajor" type="text" maxlength="100" placeholder="Contoh: XI RPL"></label>
+                <label class="profile-field"><span>No. Telepon / WA</span><input name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="Contoh: 08xxxxxxxxxx"></label>
+                <label class="profile-field profile-field-wide"><span>Alamat</span><textarea name="address" rows="3" maxlength="300" autocomplete="street-address" placeholder="Masukkan alamat"></textarea></label>
+                <div class="profile-modal-actions"><span id="profileModalStatus" role="status"></span><button id="profileSaveButton" class="profile-save-button" type="submit"><i class='bx bx-save'></i> Simpan perubahan</button></div>
+            </form>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <i class='bx bx-home-alt'></i>
+            <span>Beranda</span>
+        </a>
+        <a href="profile.html" class="nav-item active">
+            <i class='bx bx-user'></i>
+            <span>Profil</span>
+        </a>
+        <a href="absensi.html" class="nav-item">
+            <i class='bx bx-camera'></i>
+            <span>Absensi</span>
+        </a>
+        <a href="galeri.html" class="nav-item">
+            <i class='bx bx-photo-album'></i>
+            <span>Galeri</span>
+        </a>
+        <a href="struktur.html" class="nav-item">
+            <i class='bx bx-group'></i>
+            <span>Struktur</span>
+        </a>
+    </nav>
+
+    <script src="script.js"></script>
+    <script type="module" src="profile-firebase.js"></script>
+</body>
+</html>
+
+
+
+
+

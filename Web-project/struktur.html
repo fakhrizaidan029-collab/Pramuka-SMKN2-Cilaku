@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Struktur Organisasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brown-main: #8C4A19;
+      --brown-dark: #6E3810;
+      --capsule-shadow: #B8B8B8;
+      --capsule-shadow-member: #686868;
+      --bg-page: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-page);
+      color: #111111;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-bar {
+      background-color: var(--brown-main);
+      padding: clamp(12px, 2.5vw, 18px) clamp(16px, 4vw, 32px);
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 2vw, 16px);
+      width: 100%;
+    }
+
+    .back-btn {
+      color: #111111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      width: clamp(24px, 4vw, 32px);
+      height: clamp(24px, 4vw, 32px);
+    }
+
+    .top-title {
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      font-weight: 800;
+      color: #111111;
+      letter-spacing: -0.01em;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: clamp(20px, 4vw, 40px) clamp(10px, 3vw, 24px) clamp(36px, 6vw, 60px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .pembina-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      width: 100%;
+    }
+
+    .capsule-pembina {
+      width: clamp(125px, 24vw, 185px);
+      height: clamp(185px, 35vw, 275px);
+      border-radius: 9999px;
+      background: linear-gradient(145deg, #F5F5F5, #E4E4E4);
+      box-shadow: clamp(5px, 1vw, 8px) 0 0 var(--capsule-shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .capsule-pembina:hover {
+      transform: scale(1.03);
+    }
+
+    .capsule-pembina img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top; /* Fokus ke atas agar kepala tidak terpotong */
+      display: block;
+    }
+
+    .placeholder-text {
+      font-size: clamp(1.1rem, 2.5vw, 1.65rem);
+      font-weight: 600;
+      color: #111111;
+      letter-spacing: 0.03em;
+      user-select: none;
+    }
+
+    .pembina-badge-wrapper {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      margin-top: clamp(14px, 2.5vw, 22px);
+    }
+
+    .badge-pembina {
+      background-color: var(--brown-main);
+      border-radius: 9999px;
+      padding: clamp(8px, 1.5vw, 12px) clamp(24px, 5vw, 48px);
+      min-width: clamp(170px, 32vw, 270px);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .badge-pembina .nama {
+      font-size: clamp(0.95rem, 2.2vw, 1.35rem);
+      font-weight: 800;
+      color: #111111;
+      line-height: 1.2;
+    }
+
+    .badge-pembina .jabatan {
+      font-size: clamp(0.7rem, 1.5vw, 0.95rem);
+      font-weight: 800;
+      color: #111111;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: clamp(14px, 4vw, 48px);
+      width: 100%;
+      margin-top: clamp(32px, 5.5vw, 54px);
+    }
+
+    .division-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .division-title {
+      font-size: clamp(1.05rem, 2.6vw, 1.65rem);
+      font-weight: 800;
+      color: #111111;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin-bottom: clamp(10px, 2vw, 18px);
+      text-align: center;
+    }
+
+    .pair-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: clamp(8px, 2vw, 24px);
+      width: 100%;
+      justify-items: center;
+    }
+
+    .member-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .capsule-member {
+      width: clamp(68px, 16vw, 145px);
+      height: clamp(104px, 24vw, 220px);
+      border-radius: 9999px;
+      background-color: #888888;
+      box-shadow: clamp(3px, 0.7vw, 6px) 0 0 var(--capsule-shadow-member);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .capsule-member:hover {
+      transform: scale(1.03);
+    }
+
+    .capsule-member img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top; /* Fokus ke atas agar kepala tidak terpotong */
+      display: block;
+    }
+
+    .capsule-member .placeholder-text {
+      font-size: clamp(0.75rem, 1.9vw, 1.35rem);
+    }
+
+    .badge-member {
+      background-color: var(--brown-main);
+      border-radius: 9999px;
+      padding: clamp(5px, 1.1vw, 9px) clamp(8px, 2vw, 20px);
+      margin-top: clamp(10px, 2vw, 16px);
+      width: 96%;
+      max-width: 175px;
+      text-align: center;
+    }
+
+    .badge-member .nama {
+      font-size: clamp(0.68rem, 1.5vw, 1rem);
+      font-weight: 800;
+      color: #111111;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .badge-member .jabatan {
+      font-size: clamp(0.6rem, 1.3vw, 0.88rem);
+      font-weight: 800;
+      color: #111111;
+      text-transform: uppercase;
+      margin-top: 1px;
+    }
+
+    .second-row {
+      margin-top: clamp(24px, 4.5vw, 44px);
+    }
+
+    .photo-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.82);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(4px);
+    }
+
+    .photo-modal.active {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-content {
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 16px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--brown-main);
+      color: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-img-wrapper {
+      width: 100%;
+      max-height: 65vh;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #F3F3F3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-img-wrapper img {
+      width: 100%;
+      height: auto;
+      max-height: 65vh;
+      object-fit: contain; /* Menampilkan foto secara utuh tanpa terpotong */
+      display: block;
+    }
+
+    .modal-info {
+      margin-top: 14px;
+      background: var(--brown-main);
+      border-radius: 9999px;
+      padding: 10px 20px;
+    }
+
+    .modal-info .modal-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #111111;
+    }
+
+    .modal-info .modal-role {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #111111;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-bar">
+    <a href="javascript:history.back()" class="back-btn" aria-label="Kembali">
+      <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+    </a>
+    <h1 class="top-title">Struktur Organisasi</h1>
+  </header>
+
+  <main class="container">
+
+    <section class="pembina-section">
+      <div class="capsule-pembina" onclick="openPreview(this)" title="Klik untuk memperbesar foto">
+        <img src="" alt="Foto Pembina" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <span class="placeholder-text" style="display:none;">FOTO</span>
+      </div>
+
+      <div class="pembina-badge-wrapper">
+        <div class="connector-lines"></div>
+        <div class="badge-pembina">
+          <div class="nama">SAMSUL ARIFIN</div>
+          <div class="jabatan">PEMBINA</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="main-grid">
+
+      <div class="division-group">
+        <h2 class="division-title">PRADANA</h2>
+        <div class="pair-grid">
+          <div class="member-card">
+            <div class="capsule-member" onclick="openPreview(this)" title="Klik untuk memperbesar foto">
+              <img src="" alt="Pradana Putra" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+              <span class="placeholder-text" style="display:none;">FOTO</span>
+            </div>
+            <div class="badge-member">
+              <div class="nama">ARYA DWINATA</div>
+              <div class="jabatan">PUTRA</div>
+            </div>
+          </div>
+
+          <div class="member-card">
+            <div class="capsule-member" onclick="openPreview(this)" title="Klik untuk memperbesar foto">
+              <img src="strukturs/saskia.jpeg" alt="Pradana Putri" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+              <span class="placeholder-text" style="display:none;">FOTO</span>
+            </div>
+            <div class="badge-member">
+              <div class="nama">A. SASKIA MUNAWAROH</div>
+              <div class="jabatan">PUTRI</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="division-group">
+        <h2 class="division-title">JUDAT</h2>
+        <div class="pair-grid">
+          <div class="member-card">
+            <div class="capsule-member" onclick="openPreview(this)" title="Klik untuk memperbesar foto">
+              <img src="strukturs/solaeman.jpeg" alt="Judat Putra" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+              <span class="placeholder-text" style="display:none;">FOTO</span>
+            </div>
+            <div class="badge-member">
+              <div class="nama">SOLAEMAN</div>
+              <div class="jabatan">PUTRA</div>
+            </div>
+          </div>
+
+          <div class="member-card">
+            <div class="capsule-member" onclick="openPreview(this)" title="Klik untuk memperbesar foto">
+              <img src="strukturs/adinda.jpeg" alt="Judat Putri" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+              <span class="placeholder-text" style="display:none;">FOTO</span>
+            </div>
+            <div class="badge-member">
+              <div class="nama">ADINDA APRILIANI</div>
+              <div class="jabatan">PUTRI</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="main-grid second-row">
+
+      <div class="division-group">
+        <h2 class="division-title">KRANI</h2>
+        <div class="pair-grid">
+          <div class="member-card">
+            <div class="capsule-member" onclick="openPreview(this)" title="Klik untuk memperbesar foto">
+              <img src="strukturs/qodir.jpeg" alt="Kerani Putra" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+              <span class="placeholder-text" style="display:none;">FOTO</span>
+            </div>
+            <div class="badge-member">
+              <div class="nama">ABDUL QODIR</div>
+              <div class="jabatan">PUTRA</div>
+            </div>
+          </div>
+
+          <div class="member-card">
+            <div class="capsule-member" onclick="openPreview(this)" title="Klik untuk memperbesar foto">
+              <img src="strukturs/shefti.jpeg" alt="Kerani Putri" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+              <span class="placeholder-text" style="display:none;">FOTO</span>
+            </div>
+            <div class="badge-member">
+              <div class="nama">SHEFTI NURHASANAH</div>
+              <div class="jabatan">PUTRI</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="division-group">
+        <h2 class="division-title">JUANG</h2>
+        <div class="pair-grid">
+          <div class="member-card">
+            <div class="capsule-member" onclick="openPreview(this)" title="Klik untuk memperbesar foto">
+              <img src="strukturs/arifin.jpeg" alt="Juang Putra" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+              <span class="placeholder-text" style="display:none;">FOTO</span>
+            </div>
+            <div class="badge-member">
+              <div class="nama">M ARIFIN ILHAM</div>
+              <div class="jabatan">PUTRA</div>
+            </div>
+          </div>
+
+          <div class="member-card">
+            <div class="capsule-member" onclick="openPreview(this)" title="Klik untuk memperbesar foto">
+              <img src="strukturs/selvi.jpeg" alt="Juang Putri" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+              <span class="placeholder-text" style="display:none;">FOTO</span>
+            </div>
+            <div class="badge-member">
+              <div class="nama">SELVI INDRIANI</div>
+              <div class="jabatan">PUTRI</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item active">
+            <i class='bx bx-home-alt'></i>
+            <span>Beranda</span>
+        </a>
+        <a href="profile.html" class="nav-item">
+            <i class='bx bx-user'></i>
+            <span>Profil</span>
+        </a>
+        <a href="absensi.html" class="nav-item">
+            <i class='bx bx-camera'></i>
+            <span>Absensi</span>
+        </a>
+        <a href="galeri.html" class="nav-item">
+            <i class='bx bx-photo-album'></i>
+            <span>Galeri</span>
+        </a>
+        <a href="struktur.html" class="nav-item">
+            <i class='bx bx-group'></i>
+            <span>Struktur</span>
+        </a>
+    </nav>
+
+  </main>
+
+  <div id="photoModal" class="photo-modal" onclick="closePreview(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closePreview()" aria-label="Tutup">&times;</button>
+      <div class="modal-img-wrapper">
+        <img id="modalImg" src="" alt="Preview Foto">
+      </div>
+      <div class="modal-info">
+        <div id="modalName" class="modal-name"></div>
+        <div id="modalRole" class="modal-role"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="script.js">
+    function openPreview(capsuleEl) {
+      const img = capsuleEl.querySelector('img');
+      if (!img || !img.getAttribute('src') || img.style.display === 'none') {
+        return;
+      }
+
+      const parentCard = capsuleEl.closest('.pembina-section, .member-card');
+      const nama = parentCard.querySelector('.nama')?.textContent || '';
+      const jabatan = parentCard.querySelector('.jabatan')?.textContent || '';
+      const divisi = parentCard.closest('.division-group')?.querySelector('.division-title')?.textContent || '';
+
+      document.getElementById('modalImg').src = img.src;
+      document.getElementById('modalName').textContent = nama;
+      document.getElementById('modalRole').textContent = divisi ? `${divisi} (${jabatan})` : jabatan;
+
+      document.getElementById('photoModal').classList.add('active');
+    }
+
+    function closePreview() {
+      document.getElementById('photoModal').classList.remove('active');
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closePreview();
+    });
+  </script>
+
+</body>
+</html>

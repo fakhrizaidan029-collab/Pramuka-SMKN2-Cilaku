@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Pramuka SMKN 2 Cilaku - Website Pramuka Ambalan TU &amp; CND</title>
+    <meta name="description" content="website Pramuka SMKN2 Cilaku Ambalan Teuku Umar dan Cut Nyak Dhien, Kegiatan, struktur organisasi, dan absensi anggota.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <button type="button" id="slideBarOpenBtn" class="slidebar-open-btn" aria-label="Buka slide bar kiri">
+    <i class='bx bx-sidebar'></i>
+</button>
+
+            <div class="header-left">
+                <div class="img">
+                    <img src="assets/favicon.png" alt="Logo Ambalan Teuku Umar & Cut Nyak Dhien">
+                </div>
+                <div class="text">
+                    <h2>Pramuka SMKN 2 Cilaku</h2>
+                    <h3>Ambalan Teuku Umar &amp; Cut Nyak Dhien</h3>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a id="googleLoginLink" class="header-login-link" href="login.html?next=absensi.html">Masuk dengan Google</a>
+                <a id="signedInProfileLink" class="header-login-link hidden" href="profile.html">Profil anggota</a>
+            </div>
+        </div>
+    </header>
+
+    <div id="slideBarBackdrop" class="slidebar-backdrop"></div>
+
+<aside id="leftSlideBar" class="left-slidebar" aria-label="Slide bar tambahan kiri">
+    <div class="left-slidebar-top">
+        <span>Bar Navigasi Kiri</span>
+        <button type="button" id="slideBarCloseBtn" class="slidebar-close-btn" aria-label="Tutup slide bar kiri">
+            <i class='bx bx-x'></i>
+        </button>
+    </div>
+    <nav class="left-slidebar-menu">
+        <a href="peraturan.html" class="left-slidebar-link"><i class='bx bx-book-content'></i> Peraturan Ambalan</a>
+        <a href="program.html" class="left-slidebar-link"><i class='bx bx-target-lock'></i> Program Kerja</a>
+         <a href="pengguna.html" class="left-slidebar-link"><i class='bx bx-user'></i> Daftar pengguna</a>
+    </nav>
+</aside>
+
+    <!-- Pengumuman Berjalan -->
+    <div class="marquee-container">
+        <marquee behavior="scroll" direction="left" scrollamount="6">
+            Selamat datang di portal informasi resmi Ambalan Teuku Umar &amp; Cut Nyak Dhien pangkalan SMKN 2 Cilaku Cianjur. Informasi program kerja, agenda latihan, dan dokumentasi ambalan tersedia pada halaman ini.
+        </marquee>
+    </div>
+
+    <!-- Navigasi Cepat Horizontal -->
+    <div class="scroll-menu-wrapper">
+        <div class="scroll-buttons" id="scrollButtons">
+            <button class="chip-btn active" data-scroll-target="beranda">Beranda</button>
+            <button class="chip-btn" data-scroll-target="sejarahSection">Sejarah</button>
+            <button class="chip-btn" data-scroll-target="visiMisiSection">Visi & Misi</button>
+            <button class="chip-btn" data-scroll-target="agendaSection">Agenda</button>
+            <button class="chip-btn" data-scroll-target="galeriSection">Dokumentasi</button>
+        </div>
+    </div>
+
+    <!-- Konten Utama -->
+    <main class="main-content">
+        <section class="hero-card" id="beranda">
+            <h1>Salam Pramuka</h1>
+            <p>Portal resmi <strong>Ambalan Teuku Umar &amp; Cut Nyak Dhien</strong> pangkalan SMKN 2 Cilaku Cianjur ini disusun sebagai media informasi, dokumentasi sejarah satuan, serta rujukan pembinaan anggota Pramuka Penegak di lingkungan sekolah.</p>
+        </section>
+
+        <!-- Kartu Informasi Utama -->
+        <section class="info-grid">
+            <div class="info-card">
+                <i class='bx bx-calendar-event icon-card'></i>
+                <h4>Agenda Latihan</h4>
+                <p>Pelaksanaan latihan rutin mingguan serta pembinaan dan persiapan kegiatan kepramukaan di tingkat kwartir.</p>
+            </div>
+            <div class="info-card">
+                <i class='bx bx-trophy icon-card'></i>
+                <h4>Prestasi Ambalan</h4>
+                <p>Dokumentasi capaian dan penghargaan yang diraih oleh anggota Ambalan Teuku Umar &amp; Cut Nyak Dhien.</p>
+            </div>
+        </section>
+
+        <!-- Bagian Deskripsi Formal (Tanpa Background) -->
+        <section class="desc-section" id="sejarahSection">
+            <span class="desc-tag">01 — IDENTITAS &amp; LATAR BELAKANG</span>
+            <h3 class="desc-heading">Ambalan Teuku Umar &amp; Cut Nyak Dhien</h3>
+            <p>Ambalan Teuku Umar (Putra) dan Cut Nyak Dhien (Putri) merupakan satuan Pramuka Penegak yang berdiri pada tahun 1990 di pangkalan SMKN 2 Cilaku, Cianjur.</p>
+            <p>Pemilihan nama kedua pahlawan nasional asal Aceh tersebut—yang identik dengan simbol rencong dan pedang—dikaitkan dengan nilai ketekunan, latar belakang keluarga petani, serta karakteristik bidang pertanian di SMKN 2 Cilaku.</p>
+        </section>
+
+        <section class="desc-section" id="adatSection">
+            <span class="desc-tag">02 — ADAT AMBALAN</span>
+            <h3 class="desc-heading">Tata nilai dan kebiasaan satuan</h3>
+            <p>Adat ambalan merupakan kesepakatan dan kebiasaan positif yang dijalankan oleh seluruh anggota maupun warga ambalan dalam membina karakter dan kebersamaan.</p>
+            <p>Penerapannya tampak pada pembiasaan makan bersama tanpa memilih-milih makanan (seperti ikan, sambal, dan lalapan) serta kewajiban menjaga kerapian berpakaian dalam setiap kegiatan.</p>
+        </section>
+
+        <section class="desc-section" id="biografiSection">
+            <span class="desc-tag">03 — TOKOH &amp; SEJARAH</span>
+            <h3 class="desc-heading">Profil historis Teuku Umar</h3>
+            <p>Teuku Umar adalah pahlawan nasional asal Meulaboh, Aceh, yang berjuang melawan penjajahan kolonial Belanda melalui kepemimpinan dan siasat perjuangan yang diperhitungkan.</p>
+            <p>Pada catatan lama sempat tercantum penulisan tahun yang kurang tepat ("1954" dan "17 Feb 1999"). Berdasarkan rujukan sejarah, beliau lahir pada tahun 1854 dan gugur pada 11 Februari 1899, dengan ayah bernama Teuku Ahmad Mahmud.</p>
+        </section>
+
+        <section class="desc-section" id="tokohSection">
+            <span class="desc-tag">04 — TOKOH &amp; KELENGKAPAN ARSIP</span>
+            <h3 class="desc-heading">Cut Nyak Dhien dan verifikasi data</h3>
+            <p>Cut Nyak Dhien merupakan tokoh pahlawan asal Aceh yang lekat dengan simbol pedang sebagai keteladanan perjuangan pada ambalan putri.</p>
+            <p>Beberapa bagian pada dokumen catatan lama masih terpotong (seperti keterangan nama ibu) atau kurang jelas keterbacaannya, sehingga memerlukan verifikasi lanjutan untuk melengkapi arsip resmi ambalan.</p>
+        </section> 
+    </main>
+
+       <main class="main-content">
+        <section class="desc-section" id="visiMisiSection">
+            <span class="desc-tag-p"> VISI &amp; MISI</span>
+            <h3 class="desc-heading">Visi dan Misi Ambalan Teuku Umar & Cut Nyak Dhien</h3>
+            <p>Visi: Menjadikan Ambalan Teuku Umar & Cut Nyak Dhien sebagai wadah pembinaan Pramuka Penegak yang berkarakter, tangguh, dan berjiwa juang tinggi, serta mampu meneladani keteladanan pahlawan dan memberi manfaat nyata bagi sekolah maupun masyarakat.</p>
+            <p>Misi:</p>
+            <p><span style="font-weight: 600;"> 1. </span>Menanamkan nilai ketakwaan, disiplin, tanggung jawab, dan kebersamaan melalui penerapan Adat Ambalan dan Dasa Darma dalam kegiatan sehari-hari</span></p>
+            <p> <span style="font-weight: 600;"> 2. </span> Mengembangkan keterampilan kepramukaan, kepemimpinan, dan kemandirian anggota agar siap berkarya dan berprestasi di tingkat gugus depan maupun kwartir</p>
+            <p> <span style="font-weight: 600;"> 3. </span> Mendorong partisipasi aktif anggota dalam kegiatan sosial, lingkungan, dan kemanusiaan untuk memberikan kontribusi positif bagi masyarakat sekitar</p>
+            <p> <span style="font-weight: 600;"> 4. </span> Menjaga tradisi dan sejarah satuan sebagai inspirasi semangat pantang menyerah, kesederhanaan, dan kepedulian terhadap lingkungan sekitar</p>
+        </section>
+       </main>
+
+       <main class="main-content">
+        <section class="desc-section" id="agendaSection">
+    <span class="desc-tag-p"> JADWAL KEGIATAN</span>
+    <h3 class="desc-heading">Agenda rutin ambalan</h3>
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Hari</th>
+                    <th>Kegiatan</th>
+                    <th>Keterangan</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Kamis</td>
+                    <td>Latihan Rutin</td>
+                    <td>Materi kepramukaan &amp; pembinaan</td>
+                </tr>
+                <tr>
+                    <td>Jumat</td>
+                    <td>Pemantapan / Praktek </td>
+                    <td>Latihan kekompakan ambalan putra dan putri serta kerja sama tim </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="desc-section" id="galeriSection">
+    <span class="desc-tag-p"> DOKUMENTASI</span>
+    <h3 class="desc-heading">Dokumentasi kegiatan ambalan</h3>
+    <p>Potret kebersamaan dan kegiatan Ambalan Teuku Umar &amp; Cut Nyak Dhien.</p>
+    
+    <div class="foto-grid">
+        <img src="assets/img.jpeg" alt="Latihan Rutin Ambalan TU & CND" class="foto-item" loading="lazy">
+        <img src="assets/img1.jpeg" alt="Latihan Rutin Ambalan TU & CND" class="foto-item" loading="lazy">
+        <img src="assets/img2.jpeg" alt="Latihan Rutin Ambalan TU & CND" class="foto-item" loading="lazy">
+        <img src="assets/img3.jpeg" alt="Latihan Rutin Ambalan TU & CND" class="foto-item" loading="lazy">
+    </div>
+    </div>
+    
+</section>
+       </main>
+
+    <!-- Bottom Tab Bar -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item active">
+            <i class='bx bx-home-alt'></i>
+            <span>Beranda</span>
+        </a>
+        <a href="profile.html" class="nav-item">
+            <i class='bx bx-user'></i>
+            <span>Profil</span>
+        </a>
+        <a href="absensi.html" class="nav-item">
+            <i class='bx bx-camera'></i>
+            <span>Absensi</span>
+        </a>
+        <a href="galeri.html" class="nav-item">
+            <i class='bx bx-photo-album'></i>
+            <span>Galeri</span>
+        </a>
+        <a href="struktur.html" class="nav-item">
+            <i class='bx bx-group'></i>
+            <span>Struktur</span>
+        </a>
+    </nav>
+
+<div class="foto-lightbox" id="fotoLightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="closeLightbox" aria-label="Tutup preview">&times;</button>
+    <div class="lightbox-content">
+        <img src="" alt="" id="lightboxImg">
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+    <script type="module" src="site-auth.js"></script>
+</body>
+</html>
+

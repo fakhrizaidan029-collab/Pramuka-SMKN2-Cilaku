@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri Kegiatan — Ambalan Teuku Umar & Cut Nyak Dhien</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="profile-topbar">
+        <div class="topbar-container">
+            <a href="index.html" class="back-btn" aria-label="Kembali ke Beranda">
+                <i class="bx bx-arrow-back"></i>
+            </a>
+            <h1><i class="bx bx-images" style="color: var(--cokelat-aksen); vertical-align: middle;"></i> Galeri Kegiatan</h1>
+        </div>
+    </header>
+
+    <div class="scroll-menu-wrapper" style="margin-top: 16px;">
+        <div class="scroll-buttons" id="filterGaleri">
+            <button type="button" class="chip-btn active" data-filter="semua">Semua Foto</button>
+            <button type="button" class="chip-btn" data-filter="latihan">Latihan Rutin</button>
+            <button type="button" class="chip-btn" data-filter="pionering">Pionering &amp; PBB</button>
+            <button type="button" class="chip-btn" data-filter="bakti">Bakti &amp; Kegiatan</button>
+        </div>
+    </div>
+
+    <main class="main-content">
+        <section class="desc-section" style="border-bottom: none; padding-top: 4px;">
+            <span class="desc-tag">DOKUMENTASI SATUAN</span>
+            <h3 class="desc-heading">Arsip Foto Ambalan TU &amp; CND</h3>
+
+            <div class="foto-grid galeri-page-grid" id="galeriContainer">
+                <figure class="galeri-card" data-category="latihan">
+                    <img src="assets/img1.jpeg" alt="Latihan Rutin Mingguan" class="foto-item" loading="lazy">
+                    <figcaption class="galeri-caption">Selesai lomba di Al-azhary</figcaption>
+                </figure>
+
+                <figure class="galeri-card" data-category="pionering">
+                    <img src="assets/img2.jpeg" alt="Praktik Pionering & Tali-Temali" class="foto-item" loading="lazy">
+                    <figcaption class="galeri-caption">Pulang dari Al-azhary</figcaption>
+                </figure>
+
+                <figure class="galeri-card" data-category="pionering">
+                    <img src="assets/img3.jpeg" alt="Latihan PBB & Kerapian" class="foto-item" loading="lazy">
+                    <figcaption class="galeri-caption">Pulang dari Al-azhary</figcaption>
+                </figure>
+
+                <figure class="galeri-card" data-category="bakti">
+                    <img src="assets/img.jpeg" alt="Bakti Lingkungan Pangkalan" class="foto-item" loading="lazy">
+                    <figcaption class="galeri-caption">Kegiatan lomba di Al-azhary</figcaption>
+                </figure>
+
+                <figure class="galeri-card" data-category="latihan">
+                    <img src="assets/img4.jpg" alt="Latihan Rutin Mingguan" class="foto-item" loading="lazy">
+                    <figcaption class="galeri-caption">Kegiatan lomba di Al-azhary</figcaption>
+                </figure>
+
+                <figure class="galeri-card" data-category="bakti">
+                    <img src="assets/img5.jpg" alt="Bakti Lingkungan Pangkalan" class="foto-item" loading="lazy">
+                    <figcaption class="galeri-caption">Kegiatan lomba di Al-azhary</figcaption>
+                </figure>
+
+                <figure class="galeri-card" data-category="pionering">
+                    <img src="assets/img6.jpg" alt="Praktik Pionering & Tali-Temali" class="foto-item" loading="lazy">
+                    <figcaption class="galeri-caption">Kegiatan lomba di Al-azhary</figcaption>
+                </figure>
+
+                <figure class="galeri-card" data-category="latihan">
+                    <img src="assets/img7.jpg" alt="Latihan Rutin Mingguan" class="foto-item" loading="lazy">
+                    <figcaption class="galeri-caption">Kegiatan lomba di Al-azhary</figcaption>
+                </figure>
+
+                <figure class="galeri-card" data-category="bakti">
+                    <img src="assets/img8.jpg" alt="Bakti Lingkungan Pangkalan" class="foto-item" loading="lazy">
+                    <figcaption class="galeri-caption">Kegiatan lomba di Al-azhary</figcaption>
+                </figure>
+
+                <figure class="galeri-card" data-category="pionering">
+                    <img src="assets/img9.jpg" alt="Praktik Pionering & Tali-Temali" class="foto-item" loading="lazy">
+                    <figcaption class="galeri-caption">Kegiatan lomba di Al-azhary</figcaption>
+                </figure>
+            </div>
+        </section>
+
+       <footer class="site-footer">
+    <div class="footer-inner">
+        <p class="footer-brand">Ambalan Teuku Umar &amp; Cut Nyak Dhien</p>
+        <p class="footer-place">Pangkalan SMKN 2 Cilaku, Cianjur</p>
+        <p class="footer-note">Satuan Pramuka Penegak • Dokumentasi &amp; Informasi Kegiatan</p>
+        <span class="footer-copy">&copy; 2026 Ambalan TU &amp; CND — SMKN 2 Cilaku</span>
+    </div>
+</footer>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <i class="bx bx-home-alt"></i>
+            <span>Beranda</span>
+        </a>
+        <a href="profile.html" class="nav-item">
+            <i class="bx bx-user"></i>
+            <span>Profil</span>
+        </a>
+        <a href="absensi.html" class="nav-item">
+            <i class="bx bx-camera"></i>
+            <span>Absensi</span>
+        </a>
+        <a href="galeri.html" class="nav-item active">
+            <i class="bx bx-images"></i>
+            <span>Galeri</span>
+        </a>
+        <a href="struktur.html" class="nav-item">
+            <i class="bx bx-group"></i>
+            <span>Struktur</span>
+        </a>
+    </nav>
+
+    <div class="foto-lightbox" id="fotoLightbox" aria-hidden="true">
+        <button type="button" class="lightbox-close" id="closeLightbox" aria-label="Tutup preview">&times;</button>
+        <div class="lightbox-content">
+            <img src="" alt="" id="lightboxImg">
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const filterButtons = document.querySelectorAll('#filterGaleri .chip-btn');
+            const galeriCards = document.querySelectorAll('.galeri-card');
+
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    filterButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+
+                    const kategori = this.getAttribute('data-filter');
+                    galeriCards.forEach(card => {
+                        if (kategori === 'semua' || card.getAttribute('data-category') === kategori) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            const lightbox = document.getElementById('fotoLightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const closeBtn = document.getElementById('closeLightbox');
+
+            if (lightbox && lightboxImg && closeBtn) {
+                document.addEventListener('click', function (e) {
+                    const foto = e.target.closest('.foto-item');
+                    if (foto) {
+                        lightboxImg.src = foto.src;
+                        lightboxImg.alt = foto.alt;
+                        lightbox.classList.add('active');
+                        lightbox.setAttribute('aria-hidden', 'false');
+                        document.body.style.overflow = 'hidden';
+                        return;
+                    }
+                    if (e.target === lightbox) {
+                        tutupModal();
+                    }
+                });
+
+                function tutupModal() {
+                    lightbox.classList.remove('active');
+                    lightbox.setAttribute('aria-hidden', 'true');
+                    lightboxImg.src = '';
+                    document.body.style.overflow = '';
+                }
+
+                closeBtn.addEventListener('click', tutupModal);
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+                        tutupModal();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
